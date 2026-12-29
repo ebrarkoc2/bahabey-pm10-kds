@@ -27,6 +27,12 @@ with sol:
     thr = st.radio("Alarm Eşiği (µg/m³)", [45.0, 50.0], index=0, horizontal=True)
 
     # Kullanıcıya anlamlı birkaç değişkeni kaydırıcıyla aç
+    ETIKETLER = {
+        "avg_temperature_c": "Ortalama Sıcaklık (°C)",
+        "avg_wind_speed_ms": "Ortalama Rüzgâr Hızı (m/s)",
+        "avg_relative_humidity_pct": "Ortalama Bağıl Nem (%)",
+        "pm10_lag_1": "Dünkü PM10 (µg/m³)",
+    }
     ayarlanabilir = [c for c in ["avg_temperature_c", "avg_wind_speed_ms", "avg_relative_humidity_pct", "pm10_lag_1"] if c in feature_cols]
     if not ayarlanabilir:
         ayarlanabilir = feature_cols[:4]
@@ -35,7 +41,7 @@ with sol:
         val = float(row[col])
         alt = min(val * 0.5, val * 1.5)
         ust = max(val * 0.5, val * 1.5) + 1e-6
-        row[col] = st.slider(col, min_value=alt, max_value=ust, value=val)
+        row[col] = st.slider(ETIKETLER.get(col, col), min_value=alt, max_value=ust, value=val)
 
     X_input = pd.DataFrame([row])[feature_cols]
     tahmin = float(model.predict(X_input)[0])
