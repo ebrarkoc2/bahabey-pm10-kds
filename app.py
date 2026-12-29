@@ -4,6 +4,15 @@ import streamlit as st
 
 st.set_page_config(page_title="Çorum Bahabey PM10 KDS", layout="wide")
 st.title("Çorum Bahabey PM10 Hava Kalitesi Karar Destek Sistemi")
+with st.expander("Metodoloji, Eşik Değerleri ve Sınırlılıklar"):
+    st.markdown(
+        """
+        - **Kapsam:** Yalnızca **Çorum Bahabey** hava kalitesi ölçüm istasyonu verileri kullanılmıştır.
+        - **Alarm Eşikleri:** **45 µg/m³** (WHO 24 saatlik referansına dayalı erken uyarı) ve **50 µg/m³** (operasyonel sınır senaryosu).
+        - **Girdiler:** Sıcaklık, rüzgâr hızı, bağıl nem ve gecikmeli ölçüm (`Dünkü PM10`) değerleriyle *What-If* simülasyonu yapılır.
+        - **Sınırlılıklar:** Kestirimler geçmiş ölçüm/meteoroloji girdilerine bağlıdır; karar destek çıktıları uzman değerlendirmesiyle birlikte yorumlanmalıdır.
+        """
+    )
 
 model = joblib.load("pm10_mlp_model.joblib")
 df = pd.read_csv("bahabey_pm10_ready.csv")
